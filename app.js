@@ -1,95 +1,164 @@
-/* ============================================================
-   pablo — rego · portfolio
-   Shared behaviour: scroll reveal + subtle depth parallax.
-   ============================================================ */
+(() => {
+  'use strict';
 
-// Reveal elements as they enter the viewport.
-const _io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) { e.target.classList.add('on'); _io.unobserve(e.target); }
+  function initScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) reveal(target);
+      }
+    }, { threshold: 0.12 });
+
+    function reveal(element) {
+      element.classList.remove('reveal-pending');
+      element.removeEventListener('focusin', revealOnFocus);
+      observer.unobserve(element);
+    }
+
+    function revealOnFocus(event) {
+      reveal(event.currentTarget);
+    }
+
+    for (const element of document.querySelectorAll('.rv')) {
+      element.classList.add('reveal-pending');
+      element.addEventListener('focusin', revealOnFocus);
+      observer.observe(element);
+    }
   }
-}, { threshold: 0.12 });
-document.querySelectorAll('.rv').forEach((el) => _io.observe(el));
 
-// Subtle parallax: elements with [data-depth] drift at different speeds.
-// Offset is measured against an untransformed ancestor (.plx) so the element
-// never reads back its own transform (no feedback loop / jitter).
-const _reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const _items = [...document.querySelectorAll('[data-depth]')].map((el) => ({
-  el,
-  depth: parseFloat(el.dataset.depth) || 0,
-  ref: el.closest('.plx') || el.parentElement,
-}));
+  function initParallax() {
+    const desktopMotion = matchMedia('(width > 860px) and (prefers-reduced-motion: no-preference)');
+    const items = Array.from(document.querySelectorAll('[data-depth]'), (element) => ({
+      element,
+      depth: Number(element.dataset.depth),
+      reference: element.closest('.plx') ?? element.parentElement,
+    }));
+    const references = new Set(items.map(({ reference }) => reference));
+    let frame = 0;
 
-let _ticking = false;
-function _parallax() {
-  _ticking = false;
-  if (window.innerWidth < 860) { _items.forEach((i) => (i.el.style.transform = '')); return; }
-  const mid = window.innerHeight / 2;
-  for (const it of _items) {
-    const r = it.ref.getBoundingClientRect();
-    const off = (r.top + r.height / 2 - mid) * it.depth;
-    it.el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+    function update() {
+      frame = 0;
+      const midpoint = window.innerHeight / 2;
+      // Measure the layout before writing any offsets.
+      const distances = new Map();
+      for (const reference of references) {
+        const { top, height } = reference.getBoundingClientRect();
+        distances.set(reference, top + height / 2 - midpoint);
+      }
+      for (const { element, depth, reference } of items) {
+        const offset = distances.get(reference) * depth;
+        element.style.setProperty('--parallax-offset', `0 ${offset.toFixed(1)}px`);
+      }
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function syncMotion() {
+      if (desktopMotion.matches) {
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        update();
+        return;
+      }
+
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const { element } of items) element.style.removeProperty('--parallax-offset');
+    }
+
+    desktopMotion.addEventListener('change', syncMotion);
+    syncMotion();
   }
-}
-function _onScroll() {
-  if (!_ticking) { requestAnimationFrame(_parallax); _ticking = true; }
-}
-if (!_reduced) {
-  addEventListener('scroll', _onScroll, { passive: true });
-  addEventListener('resize', _onScroll);
-  _parallax();
-}
 
-// about photo → lightbox
-const _photo = document.querySelector('.me-photo');
-const _lb = document.getElementById('lb');
-if (_photo && _lb) {
-  const _img = _lb.querySelector('img');
-  const open = () => { _img.src = _photo.currentSrc || _photo.src; _lb.hidden = false; };
-  _photo.addEventListener('click', open);
-  _photo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  _lb.addEventListener('click', () => { _lb.hidden = true; });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') _lb.hidden = true; });
-}
+  function initPortrait() {
+    const trigger = document.querySelector('.portrait-trigger');
+    const dialog = document.querySelector('.lightbox');
+    if (!trigger || !dialog?.showModal) return;
 
-// custom "Coming Soon" cursor over non-clickable work (desktop / hover devices only)
-const _soon = document.querySelectorAll('.case.soon, .more');
-if (_soon.length && matchMedia('(hover:hover)').matches) {
-  const _cur = document.createElement('div');
-  _cur.className = 'cs-cursor';
-  _cur.innerHTML = 'Coming<br>Soon';
-  document.body.appendChild(_cur);
-  const _moveCur = (e) => { _cur.style.left = e.clientX + 'px'; _cur.style.top = e.clientY + 'px'; };
-  _soon.forEach((el) => {
-    el.addEventListener('mouseenter', (e) => { _moveCur(e); _cur.classList.add('on'); });
-    el.addEventListener('mousemove', _moveCur);
-    el.addEventListener('mouseleave', () => _cur.classList.remove('on'));
-  });
-}
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+    trigger.disabled = false;
+  }
 
-// screen carousels: a circular "next" button that scrolls the row forward and hides at the end
-document.querySelectorAll('.flow-next').forEach((btn) => {
-  const flow = btn.parentElement.querySelector('.flow');
-  if (!flow) { btn.remove(); return; }
-  const update = () => {
-    const more = flow.scrollWidth - flow.clientWidth - flow.scrollLeft > 4;
-    btn.classList.toggle('off', !more);
-  };
-  btn.addEventListener('click', () => {
-    const phone = flow.querySelector('.phone');
-    const step = phone ? phone.getBoundingClientRect().width + 18 : flow.clientWidth * 0.8;
-    flow.scrollBy({ left: step, behavior: 'smooth' });
-  });
-  flow.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
-});
+  function initComingSoonCursor() {
+    const cards = document.querySelectorAll('.case.soon, .more');
+    if (!cards.length) return;
 
-// center the home hero in the space below the fixed header (independent of the floating scroll cue)
-const _homeHead = document.querySelector('.site-head.home');
-if (_homeHead) {
-  const _setNavH = () => document.documentElement.style.setProperty('--nav-h', _homeHead.offsetHeight + 'px');
-  _setNavH();
-  addEventListener('resize', _setNavH);
-}
+    const cursor = document.createElement('div');
+    cursor.className = 'cs-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.append('Coming', document.createElement('br'), 'Soon');
+    document.body.append(cursor);
+    document.body.classList.add('has-coming-soon-cursor');
+
+    function moveCursor(event) {
+      cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
+    }
+
+    for (const card of cards) {
+      card.addEventListener('mouseenter', (event) => {
+        moveCursor(event);
+        cursor.classList.add('on');
+      });
+      card.addEventListener('mousemove', moveCursor);
+      card.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+    }
+  }
+
+  function initGalleries() {
+    for (const gallery of document.querySelectorAll('.flowband')) {
+      const flow = gallery.querySelector('.flow');
+      const next = gallery.querySelector('.flow-next');
+      if (!flow || !next || !flow.firstElementChild) continue;
+
+      function updateNextButton() {
+        const atEnd = flow.scrollWidth - flow.clientWidth - flow.scrollLeft <= 1;
+        if (atEnd && document.activeElement === next) {
+          flow.focus({ preventScroll: true });
+        }
+        next.hidden = atEnd;
+      }
+
+      next.addEventListener('click', () => {
+        const slideWidth = flow.firstElementChild.getBoundingClientRect().width;
+        const gap = Number.parseFloat(getComputedStyle(flow).columnGap);
+        flow.scrollBy({ left: slideWidth + gap });
+      });
+      flow.addEventListener('scroll', updateNextButton, { passive: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateNextButton).observe(flow);
+      } else {
+        window.addEventListener('resize', updateNextButton);
+      }
+      updateNextButton();
+    }
+  }
+
+  function initHomeHeader() {
+    const header = document.querySelector('.site-head.home');
+    if (!header) return;
+
+    function updateHeight() {
+      document.documentElement.style.setProperty('--nav-h', header.offsetHeight + 'px');
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateHeight).observe(header);
+    } else {
+      window.addEventListener('resize', updateHeight);
+    }
+    updateHeight();
+  }
+
+  initScrollReveal();
+  initParallax();
+  initPortrait();
+  initComingSoonCursor();
+  initGalleries();
+  initHomeHeader();
+})();
