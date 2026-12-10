@@ -2,8 +2,6 @@
   'use strict';
 
   function initScrollReveal() {
-    if (!('IntersectionObserver' in window)) return;
-
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) reveal(target);
@@ -40,7 +38,7 @@
     function update() {
       frame = 0;
       const midpoint = window.innerHeight / 2;
-      // Measure the layout before writing any offsets.
+      // Read every rect first: mixing reads with style writes would force a layout per item.
       const distances = new Map();
       for (const reference of references) {
         const { top, height } = reference.getBoundingClientRect();
@@ -77,9 +75,9 @@
 
   function initPortrait() {
     const trigger = document.querySelector('.portrait-trigger');
-    const dialog = document.querySelector('.lightbox');
-    if (!trigger || !dialog?.showModal) return;
+    if (!trigger) return;
 
+    const dialog = document.querySelector('.lightbox');
     trigger.addEventListener('click', () => dialog.showModal());
     dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
     trigger.disabled = false;
@@ -114,15 +112,15 @@
     for (const gallery of document.querySelectorAll('.flowband')) {
       const flow = gallery.querySelector('.flow');
       const next = gallery.querySelector('.flow-next');
-      if (!flow || !next || !flow.firstElementChild) continue;
 
-      function updateNextButton() {
+      const updateNextButton = () => {
         const atEnd = flow.scrollWidth - flow.clientWidth - flow.scrollLeft <= 1;
+        // Hiding the button while it has focus would drop focus to <body>.
         if (atEnd && document.activeElement === next) {
           flow.focus({ preventScroll: true });
         }
         next.hidden = atEnd;
-      }
+      };
 
       next.addEventListener('click', () => {
         const slideWidth = flow.firstElementChild.getBoundingClientRect().width;
@@ -130,11 +128,7 @@
         flow.scrollBy({ left: slideWidth + gap });
       });
       flow.addEventListener('scroll', updateNextButton, { passive: true });
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(updateNextButton).observe(flow);
-      } else {
-        window.addEventListener('resize', updateNextButton);
-      }
+      new ResizeObserver(updateNextButton).observe(flow);
       updateNextButton();
     }
   }
@@ -143,15 +137,10 @@
     const header = document.querySelector('.site-head.home');
     if (!header) return;
 
-    function updateHeight() {
-      document.documentElement.style.setProperty('--nav-h', header.offsetHeight + 'px');
-    }
-
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(updateHeight).observe(header);
-    } else {
-      window.addEventListener('resize', updateHeight);
-    }
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--nav-h', `${header.offsetHeight}px`);
+    };
+    new ResizeObserver(updateHeight).observe(header);
     updateHeight();
   }
 
