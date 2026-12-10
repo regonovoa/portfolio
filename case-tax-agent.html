@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic TaxDown — case study · pablo rego</title>
-<meta name="description" content="Case study: an experience that tailors the tax return to each person. A shipped MVP at TaxDown and the end-to-end generative experience now reimagining it.">
+<meta name="description" content="Case study: an experience that tailors the tax return to each person, built at TaxDown, an app for filing income tax returns in Spain. A shipped MVP and the end-to-end generative version I'm building now.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,9 @@
     <p class="kicker rv">Case 01 · TaxDown · 2025 → ongoing</p>
     <h1 class="rv" data-depth="-0.02">Agentic TaxDown</h1>
     <p class="sub rv">
-      An experience that tailors the tax return to each person filing it.
-      The AI does the reach. A human advisor keeps the accountability.
+      An experience that tailors the tax return to each person, built at TaxDown, an app for
+      filing income tax returns in Spain. AI makes it possible to do that for everyone, and
+      a human tax advisor stays responsible for the result.
     </p>
   </section>
 
@@ -42,17 +43,16 @@
       <div>
         <div class="prose rv">
           <p>
-            The heterogeneity isn't only fiscal. It's idiosyncratic: your age, your
-            relationship with technology, the kind of service you're used to, what you
-            believe, how much you want to delegate. A single flow for everyone, however
-            much micro-personalisation we layer on top, still gives everyone the same
-            thing. That isn't adapting to the user. It's asking the user to adapt to us.
+            The differences go beyond tax: your age, your relationship with technology, the
+            kind of service you're used to, what you believe, how much you want to delegate.
+            A single flow for everyone, however much micro-personalisation we layer on top,
+            still gives everyone the same thing, and leaves the user to adapt to us.
           </p>
           <p>
-            Complex returns are the sharp end of that heterogeneity. Fiscal complexity
-            multiplies the number of situations a person can be in, almost exponentially.
-            So we made a bet. If we could learn to serve the most heterogeneous cases,
-            adapting to everyone else would get easier.
+            Complex returns are where those differences are sharpest, because tax complexity
+            multiplies the number of situations a person can be in, almost exponentially. So
+            we bet that if we could learn to serve the most varied cases, adapting to
+            everyone else would get easier.
           </p>
         </div>
       </div>
@@ -69,18 +69,18 @@
       <div>
         <div class="prose rv">
           <p>
-            Complex returns are the highest-value filers. They pay the most when they
-            subscribe, because they correlate with the priciest plans and their tier pushes
-            the price up further. And still they convert to payment better if they finish the
-            tax flow. <b>But.</b> They drop off most before the results screen, where the
-            main conversion lever lives.
+            People with complex returns are the highest-value filers. They pay the most when
+            they subscribe, because they tend to choose the priciest plans and the
+            complexity of their return pushes the price up further. They also convert to
+            payment better if they finish the tax flow. <b>But</b> they drop off most before
+            the results screen, which is where most people decide to pay.
           </p>
-          <p>It was, frankly, predictable. Complex returns carry three compounding burdens:</p>
+          <p>In hindsight, it was predictable. Complex returns carry three burdens that add up:</p>
         </div>
         <div class="cards rv">
-          <div class="card"><span class="idx">01</span><h3 class="card-title">Quantitative friction</h3><p>The more complex the return, the more data to provide: more screens, more forms, more fields. Sheer volume.</p></div>
-          <div class="card"><span class="idx">02</span><h3 class="card-title">Uncertainty</h3><p>Complex data doesn't live in your head: rental dates, sale values, expenses, crypto trades. People often don't know what's being asked, and even when they do, they don't know where to find it. That also lands as a heavy support load on the company.</p></div>
-          <div class="card"><span class="idx">03</span><h3 class="card-title">Accompaniment gap</h3><p>These users are used to delegating to an advisor who does the hard part with precision. The current flow doesn't give that — and bespoke accompaniment for every filer would take far more human resources than it scales to. Left to self-serve, they return low-quality data, which means endless back-and-forth during the flow and at review.</p></div>
+          <div class="card"><span class="idx">01</span><h3 class="card-title">Quantitative friction</h3><p>The more complex the return, the more data people have to provide, across more screens, forms and fields.</p></div>
+          <div class="card"><span class="idx">02</span><h3 class="card-title">Uncertainty</h3><p>Complex data doesn't live in your head: rental dates, sale values, expenses, crypto trades. People often don't know what's being asked, and even when they do, they don't know where to find it. It also puts a heavy load on customer support.</p></div>
+          <div class="card"><span class="idx">03</span><h3 class="card-title">Accompaniment gap</h3><p>These users are used to delegating to an advisor who does the hard part with precision. The current flow doesn't give them that, and one-to-one help for every filer doesn't scale. Left to self-serve, they return low-quality data, which means endless back-and-forth during the flow and when an advisor reviews the return.</p></div>
         </div>
       </div>
     </div>
@@ -92,7 +92,7 @@
       <h2 class="ch-title rv">Three levers, one first iteration</h2>
     </div>
     <div class="ch-body">
-      <p class="chapter-note rv">Each lever answers one burden. The third quietly fixes a fourth problem, the quality of the data the advisor receives.</p>
+      <p class="chapter-note rv">Each lever answers one burden. The third also fixes a fourth problem, the quality of the data the advisor receives.</p>
       <div>
         <div class="cards rv">
           <div class="card"><span class="idx">↓</span><h3 class="card-title">Ask less</h3><p>Cut the quantitative friction. Only ask what a case needs, never what we already know.</p></div>
@@ -109,32 +109,35 @@
       <h2 class="ch-title rv" id="mvp-heading">A conversational agent with generative UI</h2>
     </div>
     <div class="ch-body">
-      <p class="chapter-note rv">Property owners, one property per conversation. The first surface of Luz, TaxDown's AI.</p>
+      <p class="chapter-note rv">For property owners, one property per conversation. Luz, TaxDown's AI assistant, made its first appearance here.</p>
       <div>
         <div class="prose rv">
           <p>
-            To validate the hypotheses we scoped down to one slice of the return — the
-            property section, complex enough to matter and self-contained enough to test
-            cleanly. Some of those sections went through the classic form, others through a new
-            experience guided by a conversational agent, so the test ran right beside the control.
+            To validate the hypotheses we scoped down to one part of the return: the
+            property section, where people declare each property they own. It's complex
+            enough to matter and self-contained enough to test cleanly. Some property
+            sections went through the classic form and others through a new experience
+            guided by a conversational agent, so the form worked as a control running
+            alongside the test.
           </p>
           <p>
-            <b>Ask less.</b> The agent asks only what we need. No pre-filled forms to read,
-            no re-entering what we already hold. It draws on prior-year data and blends
-            deterministic rules with heuristics that only an LLM can combine, choosing
-            different graphic and textual resources depending on the nature of the data and
-            how the user is behaving, to cut the data required for a correct return.
+            <b>Ask less.</b> The agent asks only what we need, so there are no pre-filled
+            forms to read and nothing to re-enter. It draws on last year's data and combines
+            deterministic rules with heuristics that only an LLM can apply. Depending on the
+            data and on how the user is behaving, it chooses between visual components and
+            plain text. The aim is to ask for as little data as a correct return allows.
           </p>
           <p>
             <b>Remove uncertainty.</b> The agent reads how each person is behaving and gives
             them the context their case needs, what to provide and where to find it, before
-            they get stuck. The help adapts to each user's gaps, not a generic FAQ.
+            they get stuck. Instead of a generic FAQ, the help adapts to what each user is
+            missing.
           </p>
           <p>
             <b>Better data for the advisor.</b> It can push back, asking for something more
-            specific when an answer looks off. And users can upload documents instead of
-            digging for the figure inside them: the agent extracts what matters, checks
-            internal coherence, and only then is anything sent to the advisor.
+            specific when an answer looks off. Users can also upload documents instead of
+            digging for the figure inside them. The agent extracts what matters and checks
+            that the figures are consistent before anything is sent to the advisor.
           </p>
         </div>
 
@@ -159,28 +162,28 @@
       <h2 class="ch-title rv">What the numbers said</h2>
     </div>
     <div class="ch-body">
-      <p class="chapter-note rv">June 2026 cut, full campaign. The unit is one property section.</p>
+      <p class="chapter-note rv">Data as of June 2026, covering the whole tax season. Results are counted per property section.</p>
       <div>
         <div class="kpis rv plx">
-          <div class="kpi"><b data-depth="0.03">+9.2%</b><span>conversion to payment against the form, 29.0% versus 26.6%</span></div>
-          <div class="kpi"><b data-depth="0.05">−2.1 pts</b><span>fewer expert corrections than the form (10.6% vs 12.7%)</span></div>
+          <div class="kpi"><b data-depth="0.03">+9.2%</b><span>conversion to payment against the form (29.0% vs 26.6%)</span></div>
+          <div class="kpi"><b data-depth="0.05">−2.1 pts</b><span>fewer corrections by tax advisors than the form (10.6% vs 12.7%)</span></div>
         </div>
 
         <div class="prose rv">
           <p>
-            Once inside, the agent performs. Conversion to payment reaches 29.0% against
-            26.6% on the form, a +9.2% relative lift, and data quality holds on par with the
-            form, 10.6% against 12.7% expert corrections. The result it produces is the
-            result the form would have produced.
+            Among the people who chose it, the agent did well. Conversion to payment reached
+            29.0% against 26.6% on the form, a 9.2% relative lift, and data quality was at
+            least as good, with a 10.6% advisor correction rate against 12.7%. And the tax
+            result it produces is the same one the form would have produced.
           </p>
         </div>
 
         <div class="callout rv">
-          <h3>Disclaimers</h3>
+          <h3>Caveats</h3>
           <ul>
-            <li><b>Self-selection.</b> Users pick the agent at the selector, so the cohorts aren't randomised. The +9.2% is directional, and a clean A/B is designed and pending.</li>
-            <li><b>We retired our own headline.</b> An earlier read claimed the agent was 34% faster. A later audit found the form's timing skewed by single-page re-entries, so we pulled the claim and rebuilt the method, tagging modality on every event from day one.</li>
-            <li><b>Adoption is the real bottleneck.</b> Two-thirds still choose the form, and most who pick the agent use it like a guided form rather than a conversation. That finding is exactly what powers the next iteration.</li>
+            <li><b>Self-selection.</b> Users chose between the agent and the form themselves, so the groups aren't randomised. The +9.2% is directional, and a clean A/B test is designed and pending.</li>
+            <li><b>We retired our own headline.</b> An earlier analysis claimed the agent was 34% faster. A later audit found the form's timing was skewed by users re-entering single pages, so we pulled the claim and rebuilt the method, tagging every event as form or agent from day one.</li>
+            <li><b>Adoption is the real bottleneck.</b> Two-thirds still choose the form, and most who pick the agent use it like a guided form rather than a conversation. That finding shaped the next iteration.</li>
           </ul>
         </div>
       </div>
@@ -193,14 +196,14 @@
       <h2 class="ch-title rv">The things that didn't go to plan</h2>
     </div>
     <div class="ch-body">
-      <p class="chapter-note rv">Good metrics, uncomfortable lessons. Each one became a hypothesis for what came next.</p>
+      <p class="chapter-note rv">The metrics were good, but some lessons were uncomfortable. Each one became a hypothesis for what came next.</p>
       <div>
         <ul class="blist rv">
           <li><b>Complex filers skew older, and warier of AI.</b> They get nervous when they sense the machine is replacing the human treatment an advisor would give.</li>
-          <li><b>One property at a time isn't enough compounding.</b> Because each property is a separate conversation, we can't synthesise across them. Collapsing four fields into "the buy and sell dates and prices of your Lavapiés flat" saves a little. The real prize, "last year you lived with your son Jaime as a dependent in the Montera flat and rented out the other three, still true?", needs the whole return in one conversation.</li>
-          <li><b>We over-constrained the agent.</b> Fear of fiscal errors made it more deterministic than we wanted, which, paradoxically, produced more hallucination and rigidity, not less.</li>
-          <li><b>For confident users, the conversation added friction.</b> Reading and writing more than a form makes no sense when someone already knows their data cold. The help matters most exactly when the user is unsure.</li>
-          <li><b>We were building on ground that kept moving.</b> The models shifted capability week to week, so calls that were right at build time were stale by ship, and patterns had to be rebuilt almost as fast as we set them.</li>
+          <li><b>One property at a time doesn't save enough.</b> Because each property is a separate conversation, the agent can't connect information across them. Collapsing four fields into "the buy and sell dates and prices of your Lavapiés flat" saves a little. The big saving, "last year you lived with your son Jaime as a dependent in the Montera flat and rented out the other three, still true?", needs the whole return in one conversation.</li>
+          <li><b>We over-constrained the agent.</b> Fear of tax errors made it more deterministic than we wanted, and that ended up producing more hallucination and rigidity.</li>
+          <li><b>For confident users, the conversation added friction.</b> Reading and writing more than a form makes no sense when someone already knows their data cold. The help matters most when the user is unsure.</li>
+          <li><b>We were building on ground that kept moving.</b> Model capabilities changed week to week, so decisions that were right when we built something were out of date by the time it shipped, and we had to rebuild patterns almost as fast as we set them.</li>
         </ul>
       </div>
     </div>
@@ -211,40 +214,39 @@
       <p class="m-eyebrow rv">Now · ongoing · a one-person squad</p>
       <h2 class="m-title rv" id="iteration-heading">The next iteration: an end-to-end, generative experience</h2>
       <div class="prose rv">
-        <p>A discovery I'm running solo. A fully functional agentic product, built from scratch, that replays a property owner's whole return from start to finish.</p>
+        <p>A discovery project I'm running on my own. It's a working agentic prototype, built from scratch, that handles a property owner's whole return from start to finish.</p>
         <p>
-          Agentic technology is improving not just the product, but how the team works.
-          Because I can design, prototype and test almost at the same time, I can put our
-          open hypotheses under real pressure. And each one maps straight back to a learning
-          from the MVP.
+          Agents are also changing how the work gets done. Because I can design, prototype
+          and test almost at the same time, I can check our open hypotheses against a
+          working product. Each one maps straight back to a lesson from the MVP.
         </p>
       </div>
 
       <div class="maps rv">
         <div class="map">
-          <div class="from"><p class="map-label">Learning</p><p>One property at a time isn't enough compounding.</p></div>
-          <div class="to"><p class="map-label">Response</p><p><strong>Go end-to-end.</strong> Friction-removal tactics over the whole return, so "ask once, save many" compounds across every property at once.</p></div>
+          <div class="from"><p class="map-label">Learning</p><p>One property at a time doesn't save enough.</p></div>
+          <div class="to"><p class="map-label">Response</p><p><strong>Go end to end.</strong> Apply the same friction-removal tactics to the whole return, so one question can save answers across every property.</p></div>
         </div>
         <div class="map">
           <div class="from"><p class="map-label">Learning</p><p>Over-constrained, so it hallucinated and felt rigid.</p></div>
-          <div class="to"><p class="map-label">Response</p><p><strong>Iterate the infrastructure faster.</strong> A system of specialised agents orchestrated across several harnesses (Paperclip, Codex, Claude Code, LangSmith), generating unit tests, QA cases and datasets in record time.</p></div>
+          <div class="to"><p class="map-label">Response</p><p><strong>Iterate the infrastructure faster.</strong> A system of specialised agents, built on Paperclip, Claude Code and Codex and traced in LangSmith, generates unit tests, QA cases and datasets much faster than before.</p></div>
         </div>
         <div class="map">
           <div class="from"><p class="map-label">Learning</p><p>Conversation added friction for confident users.</p></div>
-          <div class="to"><p class="map-label">Response</p><p><strong>Generative, graphic-first.</strong> The core isn't conversational, it's generative. The flow builds itself per case, and conversation becomes the layer of care, not the container.</p></div>
+          <div class="to"><p class="map-label">Response</p><p><strong>Generative, graphic-first.</strong> The flow builds itself for each case out of visual components. Conversation steps in when someone needs help, instead of being the whole interface.</p></div>
         </div>
         <div class="map">
           <div class="from"><p class="map-label">Learning</p><p>Older users distrust AI replacing the human.</p></div>
-          <div class="to"><p class="map-label">Response</p><p><strong>The agent as the advisor's emissary.</strong> It doesn't replace the advisor. It hands them better data, and gives the user freedom to share information however and whenever they like, asking questions around the clock. We make it visible that the human advisor is present, fully informed, and ultimately responsible. The AI is the reach, the human is the accountability.</p></div>
+          <div class="to"><p class="map-label">Response</p><p><strong>The agent works on the advisor's behalf.</strong> It hands the advisor better data and lets the user share information however and whenever they like, and ask questions at any hour. The interface makes it clear that a human advisor is following the case and is responsible for the final return.</p></div>
         </div>
       </div>
 
       <h3 class="sub-h rv">How we'll validate it</h3>
       <div class="cards rv">
         <div class="card"><h4 class="card-title">Less friction</h4><p>User interventions, data points required, and time to a result, measured against the classic flow.</p></div>
-        <div class="card"><h4 class="card-title">The correctness gate</h4><p>Non-negotiable. At equal data, the agent's result must be identical to TaxDown's. The engine is the judge.</p></div>
-        <div class="card"><h4 class="card-title">More accompaniment</h4><p>How often users ask open questions or for a human, whether they correct or defer data, and the richness of what they volunteer in natural language.</p></div>
-        <div class="card"><h4 class="card-title">Qualitative testing</h4><p>Moderated sessions with real filers — where they hesitate, what they trust, what they say in their own words. The numbers tell us what happened; users tell us why.</p></div>
+        <div class="card"><h4 class="card-title">The correctness gate</h4><p>Given the same data, the agent's result must be identical to the one from TaxDown's own calculation engine. This one is non-negotiable.</p></div>
+        <div class="card"><h4 class="card-title">More accompaniment</h4><p>How often users ask open questions or ask for a human, whether they correct data or leave it for later, and how much they tell the agent unprompted.</p></div>
+        <div class="card"><h4 class="card-title">Qualitative testing</h4><p>Moderated sessions with real filers, to see where they hesitate and what they trust, and to hear them explain it in their own words.</p></div>
       </div>
 
       <div class="flowband">
@@ -263,21 +265,21 @@
       <div class="prose rv">
         <p>
           The experience runs as an isolated module embedded in the main product, with its
-          own backend and authentication inherited from the app. It reads the user's fiscal
-          data through an existing service, runs a deterministic calculation engine alongside
-          LLM agents (a router that switches model tiers by task), lets users upload documents
-          in bulk for extraction and validation, and, crucially, validates offline against
-          synthetic profiles. It hands a structured draft to a human advisor and never writes
-          to production tax systems during the experiment.
+          own backend and the app's login. It reads the user's tax data through an existing
+          service and runs a deterministic calculation engine alongside LLM agents, with a
+          router that picks a larger or smaller model for each task. Users can upload
+          documents in bulk for extraction and validation. It's validated offline against
+          synthetic taxpayer profiles. It hands a structured draft to a human advisor and
+          never writes to production tax systems during the experiment.
         </p>
       </div>
 
       <div class="callout rv">
         <h3>Where it stands</h3>
         <ul>
-          <li>The prototype is where all of this was discovered, but it isn't reliable yet. It fails often and doesn't calculate with guarantees.</li>
-          <li>Making it truly testable needs a careful refactor and a minimal fiscal audit. That's scope, not a footnote.</li>
-          <li>The discipline is deliberate. A lab, not a launch. Validate first, expose later.</li>
+          <li>The prototype is where all of this was discovered, but it isn't reliable yet. It fails often, and its tax calculations aren't guaranteed to be correct.</li>
+          <li>Making it testable with real users needs a careful refactor and a basic audit of its tax logic, and that work is part of the scope.</li>
+          <li>The caution is deliberate. It's a lab experiment, so we validate first and only then put it in front of users.</li>
         </ul>
       </div>
     </div>
@@ -286,7 +288,7 @@
   <section class="invert">
     <div class="thesis wrap">
       <h2 class="kicker rv">The thesis</h2>
-      <p class="rv">A return built for one beats a form built for everyone. And the same agent that builds it is the one that has your back.</p>
+      <p class="rv">A return built for one beats a form built for everyone. And the agent that builds it also has your back.</p>
     </div>
   </section>
 
@@ -302,11 +304,11 @@
           <p>The MVP shipped with a squad of seven: a product manager, tech and tax leads, backend and frontend engineers, an AI scientist, and me as the product designer.</p>
           <p>
             <b>What I owned:</b> the product strategy and the three-lever framing, the
-            conversation principles the whole team designed against, the agent's identity and
-            narrative, the full interface, the instrumentation that made the agent and the
-            form comparable, and an agentic QA framework, an AI that runs the full
-            conversation against fiscal personas and files each bug against the principle it
-            breaks. The next iteration I'm building as a one-person squad.
+            conversation principles the whole team designed against, the agent's identity
+            and narrative, the full interface, the instrumentation that made the agent and
+            the form comparable, and an agentic QA framework (an AI that runs the full
+            conversation as different taxpayer personas and files each bug against the
+            principle it breaks). I'm building the next iteration as a one-person squad.
           </p>
         </div>
       </div>
