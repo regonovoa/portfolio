@@ -1,5 +1,3 @@
-/* Same visual language as the CV: one ink colour, em dashes and dashed rules. */
-
 :root{
   --ink:    #0C00CC;
   --paper:  #FFFFFF;
@@ -11,7 +9,6 @@
   --rule:   2px dashed var(--ink);
 }
 
-/* Luz uses a soft blue wash instead of the default violet. */
 .theme-luz{
   --ink-08: color-mix(in srgb, #00B2FF 12%, var(--paper));
 }
@@ -45,7 +42,7 @@ img{ display:block; max-width:100%; }
 }
 .site-head .inner{ display:flex; align-items:baseline; justify-content:space-between; padding-block:18px; }
 .brand{ font-family:var(--serif); font-size:1.35rem; text-decoration:none; white-space:nowrap; }
-.site-head.home .brand{ visibility:hidden; }   /* the hero shows the name; visibility keeps the space so the nav stays on the right */
+.site-head.home .brand{ visibility:hidden; }
 .nav{ display:flex; gap:clamp(16px,3vw,40px); }
 .nav a{ text-decoration:none; font-size:.95rem; position:relative; }
 .nav a::after{
@@ -62,7 +59,7 @@ img{ display:block; max-width:100%; }
   line-height:1.04; letter-spacing:-.014em;
 }
 .hero.home{ min-height:100svh; padding-block:var(--nav-h,72px) 0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.site-head.home{ position:fixed; left:0; right:0; }   /* floats over the full-height hero, which pads itself by --nav-h */
+.site-head.home{ position:fixed; left:0; right:0; }
 #work, #about, #contact{ scroll-margin-top:calc(var(--nav-h, 72px) + 10px); }
 .scroll-cue{ position:absolute; bottom:clamp(20px,4vh,40px); left:50%; transform:translateX(-50%); font-size:1.7rem; line-height:1; text-decoration:none; animation:bob 1.8s ease-in-out infinite; }
 @keyframes bob{ 0%,100%{ transform:translateX(-50%) translateY(0);} 50%{ transform:translateX(-50%) translateY(7px);} }
@@ -99,8 +96,8 @@ img{ display:block; max-width:100%; }
 .ch-num{ font-size:.78rem; padding-top:.9em; }
 .ch-title{ font-family:var(--serif); font-weight:400; font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.08; letter-spacing:-.01em; }
 .ch-body{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:clamp(20px,3vw,60px); }
-.ch-body > div > :first-child{ margin-top:0; }   /* the gap under the title comes from .ch-head's margin-bottom */
-.chapter-note{ align-self:start; font-size:.82rem; line-height:1.5; color:color-mix(in srgb, var(--ink) 61%, var(--paper)); }   /* 61% keeps this small text above 4.5:1 contrast */
+.ch-body > div > :first-child{ margin-top:0; }
+.chapter-note{ align-self:start; font-size:.82rem; line-height:1.5; color:color-mix(in srgb, var(--ink) 61%, var(--paper)); }
 
 .prose{ max-width:62ch; }
 .prose p + p{ margin-top:1em; }
@@ -227,8 +224,7 @@ img{ display:block; max-width:100%; }
   .cs-cursor.on{ transform:translate(-50%,-50%) scale(1); opacity:1; }
 }
 
-.about{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(32px,5vw,90px); }
-.about .bio{ max-width:58ch; font-size:clamp(1rem,1.2vw,1.15rem); }
+.about .bio{ font-size:clamp(1rem,1.2vw,1.15rem); }
 .about .bio p + p{ margin-top:1em; }
 .about-title{ font-family:var(--serif); font-weight:400; font-size:clamp(1.3rem,2.2vw,1.7rem); line-height:1.12; letter-spacing:-.01em; margin-bottom:14px; }
 .about-title::before{ content:"— "; }
@@ -239,25 +235,6 @@ img{ display:block; max-width:100%; }
 .about .roles{ margin-top:34px; }
 .about .roles li b{ font-weight:500; }
 .about .bio > .about-title{ margin-top:clamp(30px,4vh,44px); }
-.about-photo{ position:relative; isolation:isolate; align-self:start; }
-.portrait-trigger{ display:block; width:100%; border:0; background:none; }
-.portrait-trigger:not(:disabled){ cursor:zoom-in; }
-.me-photo{ width:100%; height:auto; filter:grayscale(1) contrast(1.02); transition:filter .35s ease; }
-.about-photo::after{ content:""; position:absolute; inset:0; background:color-mix(in srgb, var(--ink) 42%, var(--paper)); mix-blend-mode:color; transition:opacity .35s ease; pointer-events:none; }
-.about-photo:hover .me-photo, .about-photo:focus-within .me-photo{ filter:none; }
-.about-photo:hover::after, .about-photo:focus-within::after{ opacity:0; }
-.lightbox{
-  position:fixed; inset:0; width:100%; height:100%;
-  max-width:none; max-height:none; border:0; background:var(--paper);
-}
-html:has(.lightbox[open]){ overflow:hidden; }
-.lightbox form{ height:100%; }
-.lightbox button{
-  display:flex; align-items:center; justify-content:center;
-  width:100%; height:100%; padding:24px; border:0; background:none; cursor:zoom-out;
-}
-.lightbox button:focus-visible{ outline:2px solid var(--ink); outline-offset:-4px; }
-.lightbox img{ max-width:92vw; max-height:92vh; }
 
 .foot{ background:var(--ink); color:var(--paper); padding-block:clamp(70px,11vh,130px) 40px; }
 .foot ::selection{ background:var(--paper); color:var(--ink); }
@@ -273,7 +250,7 @@ html:has(.lightbox[open]){ overflow:hidden; }
 .milestone .m-eyebrow{ font-size:.8rem; letter-spacing:.16em; }
 .milestone .m-title{ font-family:var(--serif); font-weight:400; font-size:clamp(2.2rem,5vw,3.9rem); line-height:1.03; letter-spacing:-.014em; margin:16px 0 clamp(22px,4vh,38px); max-width:20ch; }
 .milestone .sub-h{ font-family:var(--serif); font-weight:400; font-size:clamp(1.3rem,2.1vw,1.8rem); margin:clamp(34px,5vh,56px) 0 clamp(24px,4vh,44px); }
-.milestone .sub-h + *{ margin-top:0; }   /* same heading→content gap as in the chapters */
+.milestone .sub-h + *{ margin-top:0; }
 
 .endbar{ padding-block:clamp(44px,7vh,80px); border-top:var(--rule); }
 .endbar a{ text-decoration:underline; text-underline-offset:.35em; font-size:.95rem; }
@@ -291,13 +268,12 @@ html:has(.lightbox[open]){ overflow:hidden; }
 
 @media (max-width: 860px){
   .ch-head, .ch-body{ grid-template-columns:minmax(0,1fr); }
-  .ch-head{ gap:clamp(24px,4vh,44px); }   /* matches the heading→content gap below it */
+  .ch-head{ gap:clamp(24px,4vh,44px); }
   .chapter-note{ display:none; }
   .ch-num{ padding-top:0; }
   .case{ grid-template-columns:minmax(0,1fr); }
-  .case-visual{ display:none; }   /* the floating illustration overlaps on small screens */
+  .case-visual{ display:none; }
   .map{ grid-template-columns:minmax(0,1fr); }
   .map .from{ border-right:none; border-bottom:var(--rule); }
-  .about{ grid-template-columns:minmax(0,1fr); }
   .nav a:not(.keep){ display:none; }
 }

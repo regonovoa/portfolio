@@ -38,7 +38,6 @@
     function update() {
       frame = 0;
       const midpoint = window.innerHeight / 2;
-      // Read every rect first: mixing reads with style writes would force a layout per item.
       const distances = new Map();
       for (const reference of references) {
         const { top, height } = reference.getBoundingClientRect();
@@ -73,16 +72,6 @@
     syncMotion();
   }
 
-  function initPortrait() {
-    const trigger = document.querySelector('.portrait-trigger');
-    if (!trigger) return;
-
-    const dialog = document.querySelector('.lightbox');
-    trigger.addEventListener('click', () => dialog.showModal());
-    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
-    trigger.disabled = false;
-  }
-
   function initComingSoonCursor() {
     const cards = document.querySelectorAll('.case.soon, .more');
     if (!cards.length) return;
@@ -115,7 +104,6 @@
 
       const updateNextButton = () => {
         const atEnd = flow.scrollWidth - flow.clientWidth - flow.scrollLeft <= 1;
-        // Hiding the button while it has focus would drop focus to <body>.
         if (atEnd && document.activeElement === next) {
           flow.focus({ preventScroll: true });
         }
@@ -146,7 +134,6 @@
 
   initScrollReveal();
   initParallax();
-  initPortrait();
   initComingSoonCursor();
   initGalleries();
   initHomeHeader();
